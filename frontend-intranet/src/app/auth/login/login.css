@@ -1,0 +1,720 @@
+@property --border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.login-wrapper {
+  position: relative;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #0b1e36;
+  background-image: url('/images/fondo.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+  /* Zoom ambiental ultra sutil en el edificio de fondo */
+  animation: bgBreath 22s ease-in-out infinite alternate;
+}
+
+@keyframes bgBreath {
+  0% { background-size: 100% auto; }
+  100% { background-size: 106% auto; }
+}
+
+@media (max-aspect-ratio: 16/9) {
+  .login-wrapper {
+    animation: none;
+    background-size: cover;
+  }
+}
+
+/* Viñeta atmosférica y partículas flotantes */
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(15, 41, 74, 0.08) 0%,
+    rgba(8, 22, 42, 0.52) 100%
+  );
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(56, 189, 248, 0) 70%);
+  animation: floatParticle 12s infinite ease-in-out;
+  opacity: 0;
+}
+
+.p1 { width: 10px; height: 10px; left: 15%; bottom: 10%; animation-delay: 0s; animation-duration: 14s; }
+.p2 { width: 16px; height: 16px; left: 28%; bottom: 20%; animation-delay: 2.5s; animation-duration: 18s; }
+.p3 { width: 8px;  height: 8px;  left: 72%; bottom: 15%; animation-delay: 1s; animation-duration: 13s; }
+.p4 { width: 14px; height: 14px; left: 82%; bottom: 25%; animation-delay: 4s; animation-duration: 16s; }
+.p5 { width: 12px; height: 12px; left: 45%; bottom: 5%;  animation-delay: 6s; animation-duration: 15s; }
+.p6 { width: 9px;  height: 9px;  left: 60%; bottom: 12%; animation-delay: 3s; animation-duration: 17s; }
+
+@keyframes floatParticle {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  75% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-75vh) translateX(25px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.login-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 435px;
+  animation: cardEntrance 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.94);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Cascada de aparición de los elementos internos */
+.stagger-1 { opacity: 0; animation: itemReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards; }
+.stagger-2 { opacity: 0; animation: itemReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards; }
+.stagger-3 { opacity: 0; animation: itemReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards; }
+.stagger-4 { opacity: 0; animation: itemReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards; }
+.stagger-5 { opacity: 0; animation: itemReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards; }
+
+@keyframes itemReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   TARJETA DE CRISTAL CON DOBLE CONTORNO DE ENERGÍA
+   ========================================================= */
+.login-card {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  position: relative;
+  background: rgba(244, 248, 253, 0.78);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border-radius: 28px;
+  padding: 46px 38px;
+  box-shadow:
+    0 30px 65px -12px rgba(8, 25, 48, 0.5),
+    0 0 30px rgba(56, 189, 248, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transition: transform 0.15s ease-out, box-shadow 0.35s ease;
+  overflow: hidden;
+}
+
+/* Haz de luz girando por todo el contorno de la tarjeta */
+.login-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  padding: 2.5px;
+  background: conic-gradient(
+    from var(--border-angle),
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(29, 91, 168, 0.25) 25%,
+    #38bdf8 45%,
+    #ffffff 50%,
+    #2575fc 55%,
+    rgba(29, 91, 168, 0.25) 75%,
+    rgba(255, 255, 255, 0.35) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotateBorder 5s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Halo interactivo siguiendo el cursor */
+.login-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  background: radial-gradient(
+    380px circle at var(--mouse-x) var(--mouse-y),
+    rgba(56, 189, 248, 0.25),
+    rgba(255, 255, 255, 0.15) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes rotateBorder {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.card-shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0f294a, #2575fc, #38bdf8, #ffffff, #2575fc, #0f294a);
+  background-size: 200% 100%;
+  animation: shimmerFlow 3.5s linear infinite;
+  z-index: 4;
+}
+
+@keyframes shimmerFlow {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.login-header,
+.login-form {
+  position: relative;
+  z-index: 2;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+/* =========================================================
+   EMBLEMA CENTRAL CON ONDAS DE SONAR Y ANILLO GIRATORIO
+   ========================================================= */
+.brand-badge-wrapper {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  border: 2px solid rgba(56, 189, 248, 0.55);
+  animation: radarPulse 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.pulse-ring.r2 {
+  animation-delay: 1.6s;
+}
+
+@keyframes radarPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.brand-badge {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #0f294a 0%, #1d5ba8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 12px 28px -6px rgba(15, 41, 74, 0.55),
+    0 0 0 4px rgba(255, 255, 255, 0.55);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 2;
+}
+
+.brand-badge::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 25px;
+  padding: 2.5px;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0%,
+    #38bdf8 25%,
+    #ffffff 32%,
+    transparent 55%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotateBorder 3s linear infinite;
+  pointer-events: none;
+}
+
+.login-card:hover .brand-badge {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.icon-inner {
+  width: 34px;
+  height: 34px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-inner svg {
+  width: 100%;
+  height: 100%;
+}
+
+.company-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #0f294a;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(29, 91, 168, 0.25);
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 10px rgba(15, 41, 74, 0.06);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #0ea5e9;
+  box-shadow: 0 0 8px #0ea5e9;
+  animation: dotBlink 2s infinite ease-in-out;
+}
+
+@keyframes dotBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.login-header h2 {
+  color: #0f294a;
+  font-size: 1.95rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.login-header p {
+  color: #475569;
+  font-size: 14.5px;
+  font-weight: 400;
+}
+
+/* =========================================================
+   INPUTS CON CONTORNO LUMINOSO ANIMADO
+   ========================================================= */
+.form-group {
+  margin-bottom: 22px;
+  position: relative;
+}
+
+.glass-input {
+  position: relative;
+  background: rgba(255, 255, 255, 0.86);
+  border-radius: 16px;
+  border: 1.5px solid rgba(15, 41, 74, 0.14);
+  box-shadow: 0 4px 12px rgba(15, 41, 74, 0.04);
+  transition: all 0.3s ease;
+}
+
+.glass-input::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 16px;
+  padding: 2.2px;
+  background: conic-gradient(
+    from var(--border-angle),
+    #1d5ba8 0%,
+    #38bdf8 25%,
+    #ffffff 32%,
+    #2575fc 55%,
+    #0f294a 80%,
+    #1d5ba8 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: rotateBorder 2.8s linear infinite;
+  pointer-events: none;
+}
+
+.glass-input:hover {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(29, 91, 168, 0.45);
+  transform: translateY(-1px);
+}
+
+.glass-input:focus-within {
+  background: #ffffff;
+  border-color: transparent;
+  box-shadow:
+    0 0 0 4px rgba(56, 189, 248, 0.2),
+    0 12px 26px rgba(15, 41, 74, 0.12);
+}
+
+.glass-input:focus-within::before {
+  opacity: 1;
+}
+
+.glass-input input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 26px 20px 10px 52px;
+  color: #0f294a;
+  font-size: 15.5px;
+  font-weight: 500;
+  outline: none;
+}
+
+.glass-input input::placeholder {
+  color: transparent;
+}
+
+.glass-input label {
+  position: absolute;
+  left: 52px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+  font-size: 15px;
+  font-weight: 400;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.glass-input input:focus + label,
+.glass-input input:not(:placeholder-shown) + label {
+  top: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #1d5ba8;
+  transform: none;
+}
+
+.input-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: #64748b;
+  transition: all 0.25s ease;
+}
+
+.glass-input:focus-within .input-icon {
+  color: #1d5ba8;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.input-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Botón mostrar/ocultar contraseña */
+.password-group {
+  padding-right: 46px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(15, 41, 74, 0.05);
+  border: 1px solid rgba(15, 41, 74, 0.08);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  transition: all 0.25s ease;
+}
+
+.password-toggle:hover {
+  background: rgba(29, 91, 168, 0.14);
+  border-color: rgba(29, 91, 168, 0.35);
+  color: #0f294a;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.password-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.eye-closed {
+  display: none;
+}
+
+.password-toggle.show-password .eye-open {
+  display: none;
+}
+
+.password-toggle.show-password .eye-closed {
+  display: block;
+}
+
+/* =========================================================
+   BOTÓN PRINCIPAL CON CONTORNO DE ENERGÍA Y DESTELLO
+   ========================================================= */
+.btn-corporate {
+  width: 100%;
+  background: linear-gradient(135deg, #0f294a 0%, #1d5ba8 55%, #2575fc 100%);
+  background-size: 200% auto;
+  border: none;
+  border-radius: 16px;
+  padding: 17px 32px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  position: relative;
+  margin-top: 8px;
+  box-shadow:
+    0 14px 28px -6px rgba(15, 41, 74, 0.55),
+    0 0 18px rgba(56, 189, 248, 0.25);
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease,
+    background-position 0.4s ease;
+  overflow: hidden;
+}
+
+/* Contorno luminoso girando alrededor del botón */
+.btn-corporate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--border-angle),
+    rgba(255, 255, 255, 0.15) 0%,
+    #38bdf8 25%,
+    #ffffff 32%,
+    rgba(255, 255, 255, 0.15) 60%,
+    #7dd3fc 85%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotateBorder 3.2s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Haz de luz diagonal periódico */
+.btn-corporate::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  animation: buttonSweep 4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes buttonSweep {
+  0%, 55% { left: -120%; }
+  100% { left: 160%; }
+}
+
+.btn-corporate:hover:not(:disabled) {
+  background-position: right center;
+  transform: translateY(-2.5px);
+  box-shadow:
+    0 18px 36px -6px rgba(29, 91, 168, 0.68),
+    0 0 24px rgba(56, 189, 248, 0.55);
+}
+
+.btn-corporate:hover:not(:disabled) .btn-arrow {
+  transform: translateX(5px);
+}
+
+.btn-corporate:active:not(:disabled) {
+  transform: scale(0.965) translateY(1px);
+  box-shadow:
+    0 6px 14px -4px rgba(15, 41, 74, 0.65),
+    0 0 28px rgba(56, 189, 248, 0.8);
+}
+
+.btn-corporate:disabled {
+  cursor: wait;
+  opacity: 0.85;
+}
+
+.btn-text {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.2s ease;
+}
+
+.btn-arrow {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.25s ease;
+}
+
+.btn-loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.btn-corporate.loading .btn-text {
+  opacity: 0;
+}
+
+.btn-corporate.loading .btn-loader {
+  opacity: 1;
+}
+
+/* =========================================================
+   ESTADOS DE ERROR Y RESPONSIVE
+   ========================================================= */
+.error-message {
+  display: block;
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 6px;
+  margin-left: 12px;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.error-message.show {
+  opacity: 1;
+  max-height: 40px;
+}
+
+.form-group.error .glass-input {
+  border-color: #dc2626;
+  background: rgba(254, 242, 242, 0.92);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+
+.form-group.error .glass-input::before {
+  opacity: 0;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 36px 24px;
+    border-radius: 22px;
+  }
+
+  .login-card::before,
+  .login-card::after {
+    border-radius: 22px;
+  }
+
+  .login-header h2 {
+    font-size: 1.65rem;
+  }
+}
