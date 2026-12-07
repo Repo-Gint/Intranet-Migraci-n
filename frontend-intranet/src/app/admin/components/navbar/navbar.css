@@ -1,0 +1,337 @@
+@property --nav-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.navbar-shell {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  padding: 14px clamp(12px, 2vw, 24px);
+  perspective: 1400px;
+  animation: navDrop3D 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes navDrop3D {
+  from {
+    opacity: 0;
+    transform: translateY(-28px) rotateX(-16deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL CON FÍSICA MOTION 3D
+   ========================================================= */
+.glass-navbar {
+  --cx: 50%;
+  --cy: 50%;
+  position: relative;
+  width: 100%;
+  height: 74px;
+  padding: 0 clamp(14px, 2vw, 24px);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 2vw, 24px);
+  transform-style: preserve-3d;
+  transition: transform 0.16s ease-out, box-shadow 0.3s ease;
+  box-shadow:
+    0 20px 45px -12px rgba(15, 41, 74, 0.16),
+    0 0 28px rgba(56, 189, 248, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  overflow: hidden;
+}
+
+/* Borde prismático continuo */
+.glass-navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--nav-angle),
+    rgba(29, 91, 168, 0.14) 0%,
+    #38bdf8 25%,
+    #2575fc 40%,
+    rgba(29, 91, 168, 0.14) 60%,
+    #0ea5e9 82%,
+    rgba(29, 91, 168, 0.14) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotateNavBorder 6s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@keyframes rotateNavBorder {
+  to { --nav-angle: 360deg; }
+}
+
+.nav-top-shine {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0f294a, #2575fc, #38bdf8, #ffffff, #2575fc, #0f294a);
+  background-size: 200% 100%;
+  animation: navShimmer 4s linear infinite;
+  z-index: 4;
+}
+
+@keyframes navShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.nav-cursor-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(300px circle at var(--cx) var(--cy), rgba(56, 189, 248, 0.2), transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* =========================================================
+   MARCA IZQUIERDA (GI LATAM) CON RELIEVE 3D
+   ========================================================= */
+.nav-brand {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  cursor: pointer;
+  user-select: none;
+  transform: translateZ(14px);
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0f294a, #1d5ba8);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 20px -4px rgba(15, 41, 74, 0.45);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nav-brand:hover .brand-logo {
+  transform: rotateY(18deg) rotateZ(-6deg) scale(1.08);
+}
+
+.brand-logo svg { width: 22px; height: 22px; }
+
+.brand-info { display: flex; flex-direction: column; }
+.brand-title { font-size: 15px; font-weight: 800; color: #0f294a; line-height: 1.1; }
+.brand-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #1d5ba8;
+  margin-top: 2px;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0ea5e9;
+  box-shadow: 0 0 8px #0ea5e9;
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.75); }
+}
+
+/* =========================================================
+   PISTA CENTRAL ESTIRADA AL 100% DEL ESPACIO DISPONIBLE
+   ========================================================= */
+.nav-menu-track {
+  position: relative;
+  z-index: 2;
+  flex: 1; /* Ocupa todo el espacio entre GI LATAM y Salir */
+  width: 100%;
+  min-width: 0;
+  background: rgba(15, 41, 74, 0.05);
+  border: 1px solid rgba(15, 41, 74, 0.08);
+  border-radius: 16px;
+  padding: 5px;
+  transform: translateZ(10px);
+}
+
+.liquid-pill {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc((100% - 10px) / var(--count));
+  transform: translate3d(calc(var(--active) * 100%), 0, 12px);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0f294a 0%, #1d5ba8 55%, #2575fc 100%);
+  box-shadow:
+    0 10px 22px -4px rgba(29, 91, 168, 0.58),
+    0 0 16px rgba(56, 189, 248, 0.48),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  transition: transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 1;
+}
+
+.liquid-pill.morphing {
+  animation: pillStretch3D 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pillStretch3D {
+  0%   { scale: 1 1; }
+  45%  { scale: 1.14 0.85; }
+  80%  { scale: 0.96 1.04; }
+  100% { scale: 1 1; }
+}
+
+.nav-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  z-index: 2;
+}
+
+/* Entrada escalonada 3D de cada apartado */
+.nav-item {
+  opacity: 0;
+  animation: itemPop3D 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: calc(0.12s + (var(--i) * 0.07s));
+}
+
+@keyframes itemPop3D {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotateX(-25deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+.nav-item button {
+  width: 100%;
+  height: 46px;
+  padding: 0 8px;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #475569;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nav-item:not(.active):hover button {
+  color: #0f294a;
+  transform: translateY(-2px) scale(1.03);
+}
+
+.nav-item.active button {
+  color: #ffffff;
+}
+
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nav-item:hover .nav-icon {
+  transform: rotateY(180deg) scale(1.1);
+}
+
+.nav-item.active .nav-icon {
+  transform: scale(1.15);
+  color: #7dd3fc;
+}
+
+.nav-icon svg { width: 100%; height: 100%; }
+
+/* =========================================================
+   BOTÓN DERECHO SALIR
+   ========================================================= */
+.btn-logout {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 13px;
+  border: 1px solid rgba(220, 38, 38, 0.18);
+  background: rgba(254, 242, 242, 0.88);
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transform: translateZ(14px);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-logout svg { width: 17px; height: 17px; transition: transform 0.25s ease; }
+.btn-logout:hover {
+  background: #dc2626;
+  color: #fff;
+  border-color: #dc2626;
+  transform: translateZ(18px) translateY(-2px);
+  box-shadow: 0 12px 22px -6px rgba(220, 38, 38, 0.48);
+}
+.btn-logout:hover svg { transform: translateX(3px); }
+
+/* =========================================================
+   RESPONSIVE MÓVIL Y TABLET
+   ========================================================= */
+@media (max-width: 900px) {
+  .brand-info,
+  .nav-label,
+  .btn-logout span {
+    display: none;
+  }
+
+  .glass-navbar { height: 64px; gap: 10px; }
+  .btn-logout { padding: 10px; }
+}

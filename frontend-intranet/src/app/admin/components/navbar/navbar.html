@@ -1,0 +1,98 @@
+<header class="navbar-shell">
+  <nav class="glass-navbar" #navDock aria-label="Navegación principal GI LATAM">
+    <div class="nav-top-shine"></div>
+    <div class="nav-cursor-glow"></div>
+
+    <!-- Marca izquierda -->
+    <div class="nav-brand" (click)="selectItem(0)">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" />
+          <path d="M2 17l10 5 10-5" />
+          <path d="M2 12l10 5 10-5" />
+        </svg>
+      </div>
+      <div class="brand-info">
+        <span class="brand-title">GI LATAM</span>
+        <span class="brand-sub"><span class="live-dot"></span>INTRANET</span>
+      </div>
+    </div>
+
+    <!-- Pista central estirada de extremo a extremo entre Marca y Salir -->
+    <div
+      class="nav-menu-track"
+      [style.--count]="navItems.length"
+      [style.--active]="activeIndex"
+    >
+      <div class="liquid-pill" [class.morphing]="isMoving"></div>
+
+      <ul class="nav-list">
+        @for (item of navItems; track item.id; let i = $index) {
+          <li
+            class="nav-item"
+            [class.active]="activeIndex === i"
+            [style.--i]="i"
+            (click)="selectItem(i)"
+          >
+            <button type="button" [attr.aria-current]="activeIndex === i ? 'page' : null">
+              <span class="nav-icon">
+                @switch (item.id) {
+                  @case ('home') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                      <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                  }
+                  @case ('orders') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M9 11l3 3L22 4" />
+                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                    </svg>
+                  }
+                  @case ('messages') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
+                  }
+                  @case ('profile') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                  }
+                  @case ('settings') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="3" />
+                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                  }
+                  @default {
+                    <!-- Ícono genérico por si agregas nuevos módulos antes de ponerles SVG propio -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    </svg>
+                  }
+                }
+              </span>
+              <span class="nav-label">{{ item.label }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- Acción Salir -->
+    <button type="button" class="btn-logout" (click)="cerrarSesion()" title="Cerrar Sesión">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+        <polyline points="16 17 21 12 16 7" />
+        <line x1="21" y1="12" x2="9" y2="12" />
+      </svg>
+      <span>Salir</span>
+    </button>
+  </nav>
+</header>

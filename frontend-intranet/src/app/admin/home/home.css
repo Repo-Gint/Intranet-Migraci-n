@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+#layoutSidenav {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+#layoutSidenav_content {
+  flex: 1;
+  width: 100%;
+  padding: 0 clamp(12px, 3vw, 24px) 24px;
+}
+
+.contenido {
+  width: 100%;
+}
